@@ -1,0 +1,808 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},
+ pdftitle={Two-point tests for constrained completions of constant width}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ball}{\overline B}
+\DeclareMathOperator{\diam}{diam}
+\title{Two-point tests for constrained completions\\of constant width}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize the sets in a prescribed Euclidean ball that extend
+to a body of constant width one in the same ball subject to a bound
+on every diameter midpoint. The bound on the transverse component
+may depend on the axial component. For a class of such bounds, the
+test uses only the two norms and the distance for each pair of
+points. Equality can force an arc of diameters in every completion.
+For a bound on the whole midpoint, the test asks whether each pair
+fits in a ball of radius $1/2$ with an admissible centre. A second
+application maximizes a lower bound on the distance from the origin
+to the common exterior of the two unit balls at the ends of each
+diameter.
+\end{abstract}
+
+\section{The completion problem}
+
+Fix an origin in $\R^d$, $d\ge2$. Write $S$ for the unit sphere,
+$D(v,w)=\arccos(v\cdot w)$ for spherical distance and $\ball(z,s)$
+for a closed Euclidean ball. Put
+\[
+                 r=1/2,\qquad r<R\le1,\qquad b=R-r.
+\]
+Let $X$ be a nonempty subset of $\ball(0,R)$. We seek a compact
+convex set $K$ with
+\[
+ X\subseteq K\subseteq\ball(0,R),\qquad
+ \max_{p\in K}p\cdot v-\min_{p\in K}p\cdot v=1\quad(v\in S).
+\]
+We call such a $K$ a completion of $X$ in the given ball, even if
+$\diam X<1$.
+
+The width condition bounds every distance in $K$ by one.
+Consequently the two support points in direction $v$ are unique
+and have difference $v$. Write them as
+\[
+             p_\pm(v)=m(v)\pm rv,\qquad J(v)=m(v)\cdot v.
+\]
+These pairs account for all unit segments in $K$. Since both
+endpoints lie in the ball, $|J(v)|\le b$. We impose the further
+condition
+\begin{equation}\label{constraint}
+                  |m(v)-J(v)v|\le H(J(v))\quad(v\in S).
+\end{equation}
+Here $H$ is positive, continuous and even on $[-b,b]$. We assume
+that
+\begin{equation}\label{profile}
+       B(j)=(r+j)^2+H(j)^2\quad\text{is nondecreasing on }[-b,b].
+\end{equation}
+Equivalently, $C(j)=j^2+H(j)^2$ is $1$-Lipschitz. Indeed,
+$B(j)=r^2+j+C(j)$, and reflection gives the other bound on the
+increments of $C$. In particular $H$ is Lipschitz since its minimum
+is positive. Set
+\[
+                 T(j)=\int_0^j\frac{du}{H(u)} .
+\]
+Extend $T$ to the real line by the tangent lines at both endpoints.
+It is odd, strictly increasing and continuously differentiable.
+
+\begin{theorem}\label{main}
+A completion satisfying \eqref{constraint} exists if and only if
+for all $x,y\in X$, including $x=y$, and all $v,w\in S$,
+\begin{equation}\label{dual}
+          T(x\cdot v-r)+T(y\cdot w-r)\le D(v,-w).
+\end{equation}
+If this test holds, equality for some $x,y,v,w$ with
+$\ell=D(v,-w)>0$ implies $\ell<\pi$. Let $n(t)$ be the unit speed
+shorter great-circle arc from $-w$ to $v$ and put
+\[
+          T(j(t))=t-T(y\cdot w-r),\qquad 0\le t\le\ell.
+\]
+Every such completion has the same diameters along this arc, given by
+\begin{equation}\label{arc}
+        p_\pm(n(t))=(j(t)\pm r)n(t)+H(j(t))n'(t).
+\end{equation}
+In particular $p_-(n(0))=y$, $p_+(n(\ell))=x$, and
+\eqref{constraint} is tight throughout the arc.
+\end{theorem}
+
+If either argument of $T$ is below $-b$, the left side of
+\eqref{dual} is negative. Thus the extension has no effect on the
+test. The directions can be eliminated as follows. Call a radius
+$s\in[0,R]$ \emph{active} if $s^2>B(-b)$. For active $s$ define
+\begin{equation}\label{radii}
+ \begin{aligned}
+ j_s&=\max\{j\in[-b,b]:B(j)=s^2\},\\
+ \theta_s&=\arccos((r+j_s)/s),\qquad A_s=\theta_s+T(j_s).
+ \end{aligned}
+\end{equation}
+The root exists since $B(b)>R^2$, and $0<r+j_s<s$.
+
+\begin{theorem}\label{scalar}
+For a fixed pair $x,y\in\ball(0,R)$, condition \eqref{dual} in
+all directions is equivalent to $|x-y|\le1$ together with the
+following test. If $s=|x|$ and $t=|y|$ are both active and
+$j_s+j_t>0$, require
+\begin{equation}\label{scalarineq}
+                      D(x/s,-y/t)\ge A_s+A_t .
+\end{equation}
+In every other case the distance bound suffices.
+\end{theorem}
+
+The cosine of the angle in \eqref{scalarineq} is
+$(|x-y|^2-s^2-t^2)/(2st)$. In particular, for finite $X$ one
+can compute \eqref{radii} once for each active radius and then
+test the pairs without optimizing over the sphere.
+
+We prove Theorem~\ref{scalar} first. The main step in
+Theorem~\ref{main} is to show that a pair attaining equality
+allows us to add a point at distance one from either endpoint
+without violating any other pair constraint. Two applications
+concern the norm of the midpoint and the common exterior of two
+unit balls. These results do not settle the general Borsuk problem
+in dimension four. We make no claim of priority.
+
+\paragraph{Related results.}
+For ordinary Euclidean completion, see Moreno and Schneider
+\cite[Section~3]{MS} on the construction of Maehara. When
+$\diam X=1$, even the enclosing ball alone costs no extra
+condition. Adjoin $\ball(0,1-R)$ and take the closed convex hull.
+The diameter is still one, and any completion of this larger set
+stays in $\ball(0,R)$ by comparison with the adjoined ball.
+We give a direct proof that also handles the midpoint condition.
+For the relation between support functions and boundary points
+in dimension three see Hynd \cite[Lemma~2.12(i)]{Hynd}.
+The Lipschitz majorant in Section~4 is the classical
+Pasch--Hausdorff construction \cite[Proposition~2.2]{Gutev}.
+The issue here is to show that this majorant cannot increase
+when a tight constraint forces a new endpoint.
+
+\section{Eliminating the directions}
+
+\begin{proof}[Proof of Theorem~\ref{scalar}]
+Taking $w=-v$ in \eqref{dual} gives $(x-y)\cdot v\le1$ by oddness
+and strict monotonicity. Assume henceforth that $|x-y|\le1$.
+If one point is zero, one argument is $-r\le-b$, and there is
+nothing more to check. Otherwise put
+\[
+    \delta=D(x/s,-y/t),\qquad
+    q_s(\theta)=s\cos\theta-r,\qquad
+    g_s(\theta)=\theta+T(q_s(\theta)),
+\]
+and use the same notation with $t$ in place of $s$.
+
+For given $v,w$ let $\theta=D(x/s,v)$ and $\phi=D(-y/t,-w)$.
+If $\theta+\phi=\delta$, choose a point $u$ at distance $\theta$
+from $x/s$ on a shortest arc to $-y/t$. Then
+\[
+ q_s(\theta)+q_t(\phi)=(x-y)\cdot u-1\le0.
+\]
+Thus the two $T$-values also have nonpositive sum. For
+$\theta+\phi>\delta$, first decrease the two angles to make
+their sum $\delta$, which can only increase the two inputs.
+For $\theta+\phi\le\delta$, the smallest possible $D(v,-w)$ is
+$\delta-\theta-\phi$ by the triangle inequality, with equality
+by placing $v,-w$ in order on the same shortest arc. Hence it
+remains exactly to check
+\begin{equation}\label{triangle}
+       g_s(\theta)+g_t(\phi)\le\delta
+       \qquad(\theta,\phi\ge0,\ \theta+\phi\le\delta).
+\end{equation}
+
+Suppose first that both radii are active and $j_s+j_t>0$. Then
+$\theta_s+\theta_t<\delta$, since otherwise the preceding argument
+for angles of sum at least $\delta$ would give $j_s+j_t\le0$.
+Evaluating \eqref{triangle} at these two angles yields
+\eqref{scalarineq}.
+
+Conversely, suppose \eqref{triangle} fails. Among the maximizers
+of its left side on the closed triangle choose one with largest
+$\theta+\phi$. Here $\theta+\phi<\delta$, and both inputs are
+strictly above $-b$ since the sum of the $T$-values is positive.
+Neither angle vanishes, as $g_s'(0)=g_t'(0)=1$. Thus
+\[
+ 0=g_s'(\theta)=1-\frac{s\sin\theta}{H(q_s(\theta))},
+ \qquad B(q_s(\theta))=s^2,
+\]
+and likewise for $\phi$. Whenever $B(q_s(u))=s^2$ on an interval
+of angles in $[0,\pi]$, the same derivative vanishes throughout
+that interval by taking the nonnegative square root.
+
+If $s^2=B(-b)$, the function $B$ is constant from $-b$ to
+$q_s(\theta)>-b$. We could increase $\theta$ slightly, keeping
+the same maximum, contrary to the choice of the maximizer.
+Hence $s$ is active, as is $t$. Replacing $\theta$ by the smaller
+or equal angle $\theta_s$ leaves $g_s$ unchanged, since $B$ is
+constant between the two roots. The same holds for $\phi$ and
+$\theta_t$. We have obtained $A_s+A_t>\delta$ with
+$\theta_s+\theta_t<\delta$. In particular
+$T(j_s)+T(j_t)>0$, so $j_s+j_t>0$. This is precisely a violation
+of the stated test.
+\end{proof}
+
+\begin{corollary}\label{gap}
+Suppose that $\kappa\in[0,r]$ satisfies
+$\kappa\le B'(j)/2\le 1-\kappa$ almost everywhere.
+If a pair passes the test of Theorem~\ref{scalar}, both radii
+are active and $j_s+j_t>0$, then for $L=T(j_s)+T(j_t)$ we have
+\[
+       |x-y|\le 1-2\kappa\big(1-\cos(L/2)\big).
+\]
+\end{corollary}
+
+\begin{proof}
+Put $\alpha=T(j_s)$, $\beta=-T(j_t)$, so
+$0<L=\alpha-\beta<A_s+A_t\le\pi$. With $j=T^{-1}(u)$ define
+the complex number
+\[
+              z(u)=(r+j+iH(j))e^{iu}.
+\]
+It is Lipschitz on $[\beta,\alpha]$ and
+$z'(u)=i e^{iu} B'(j)/2$ almost everywhere. Here $j'=H(j)$
+is bounded away from zero, so null sets of exceptional $j$ give
+null sets of $u$. We have $z(\alpha)=s e^{iA_s}$ and
+$e^{i\beta}-z(\beta)=t e^{-iA_t}$. Thus \eqref{scalarineq} gives
+\[
+ |x-y|\le |s e^{iA_s}+t e^{-iA_t}|
+   =\left|e^{i\beta}+\int_\beta^\alpha i e^{iu} B'(j)/2\,du\right|.
+\]
+Write $B'(j)/2=\kappa+(1-2\kappa)w(u)$ with $0\le w\le1$.
+The expression inside the modulus is
+\[
+ \kappa(e^{i\alpha}+e^{i\beta})+
+ (1-2\kappa)\left(e^{i\beta}+\int_\beta^\alpha w(u)i e^{iu}\,du\right).
+\]
+The parenthesis has modulus at most one. Indeed, its projection
+on any unit direction $e^{i\gamma}$ is at most
+$c(\beta)+\int_\beta^\alpha\max(c'(u),0)\,du$ for
+$c(u)=\cos(u-\gamma)$. On an interval of length less than $\pi$
+this is at most one by monotonicity on either side of a maximum.
+If instead there is an interior minimum, the bound is
+$1+c(\alpha)+c(\beta)\le1$, since the midpoint of the interval
+is within $\pi/2$ of that minimum.
+Now $|e^{i\alpha}+e^{i\beta}|=2\cos(L/2)$ proves the claim.
+\end{proof}
+
+\section{Support points and equality}
+
+For a compact convex set $K$ of constant width one put
+\[
+             P(z)=\max_{p\in K}p\cdot z,\qquad U(z)=P(z)-r|z|.
+\]
+Then $U$ is odd and positively homogeneous. For $z\ne0$ the
+unique maximizer $p(z)=p_+(z/|z|)$ depends continuously on $z$
+by compactness and uniqueness. The inequalities
+\[
+ p(z)\cdot(z'-z)\le P(z')-P(z)\le p(z')\cdot(z'-z)
+\]
+show that $P$ is $C^1$ off zero with gradient $p(z)$. It follows that
+\begin{equation}\label{gradient}
+ \nabla U(z)=m(z/|z|),\qquad U|_S=J,\qquad
+                \nabla_S J(v)=m(v)-J(v)v .
+\end{equation}
+Thus \eqref{constraint} means exactly that $T\circ J$ is
+$1$-Lipschitz on $(S,D)$, by differentiation and integration
+along shortest arcs.
+
+Write $f_x(v)=T(x\cdot v-r)$. If $x,y\in K$ and
+\eqref{constraint} holds, then
+\[
+   f_x(v)+f_y(w)\le T(J(v))-T(J(-w))\le D(v,-w).
+\]
+This proves necessity. Equality forces $x=p_+(v)$ and $y=p_+(w)$.
+On every shortest arc $n$ from $-w$ to $v$, the function
+$T(J(n(t)))$ increases at unit speed. When $\ell=\pi$ we could
+choose opposite initial tangents, contradicting differentiability.
+For $0<\ell<\pi$ the spherical gradient of $T\circ J$ has norm
+at most one and component one along $n'$, so it equals $n'$
+throughout, including the endpoints by continuity.
+Equation \eqref{gradient} gives \eqref{arc}.
+
+\section{Adding opposite endpoints}
+
+Call two points in the given ball compatible if they satisfy
+\eqref{dual} in all directions. For $z\in\ball(0,R)$ let
+\[
+ L_z(u)=\max\left\{-T(b),\ \max_{v\in S}\big(f_z(v)-D(v,u)\big)\right\}.
+\]
+This is the least $1$-Lipschitz majorant of $\max\{-T(b),f_z\}$
+and is bounded by $T(b)$. Two points $x,y$ are compatible precisely
+when
+\begin{equation}\label{envelope}
+                       L_x(u)+L_y(-u)\le0\qquad(u\in S).
+\end{equation}
+In one direction use $D(v,-w)\le D(v,u)+D(w,-u)$ and the upper
+bound $T(b)$ when a constant term is selected. In the other take
+$u=v$ and use the terms indexed by $v,w$ in the two maxima.
+Thus replacing either point by one with a smaller or equal
+majorant preserves compatibility.
+
+\begin{lemma}\label{add}
+Suppose $x,y$ are compatible and \eqref{dual} is tight at $v,w$
+with $\ell=D(v,-w)>0$. Then $x-v\in\ball(0,R)$ and
+$L_{x-v}\le L_y$.
+\end{lemma}
+
+\begin{proof}
+We have no completion yet, so we derive the endpoint identities
+directly. If $\ell=\pi$, moving $v$ in either of two opposite unit
+tangent directions gives right derivative $-1$ for the distance.
+Both directional derivatives of $f_x$ would be at most $-1$, an
+impossibility. Thus $0<\ell<\pi$. Use $n,j$ from
+Theorem~\ref{main} and put $a=n'$. Both inputs in \eqref{dual}
+lie in $[-b,b]$, so $j$ stays in that interval and $j'=H(j)$.
+
+The function $f_x(\cdot)-D(\cdot,-w)$ is maximal at $v$.
+Differentiating there gives $\nabla_S f_x(v)=a(\ell)$, the final
+tangent of the arc, as follows also by differentiating $\arccos$.
+Using the reversed and negated arc $-n(\ell-t)$ gives
+$\nabla_S f_y(w)=a(0)$. Resolving the points into their axial
+and transverse components now gives
+\[
+ \begin{aligned}
+ x&=(r+j(\ell))n(\ell)+H(j(\ell))a(\ell),\\
+ y&=(-r+j(0))n(0)+H(j(0))a(0).
+ \end{aligned}
+\]
+Consider the curve
+\[
+ Z(t)=(j(t)-r)n(t)+H(j(t))a(t).
+\]
+It joins $y$ to $x-v$. Since $|Z(t)|^2=B(-j(t))$ is
+nonincreasing, the curve stays in the given ball. It is Lipschitz
+and, using $a'=-n$ and evenness of $H$, we have almost everywhere
+\begin{equation}\label{zd}
+        Z'=(j-r+H(j)H'(j))a=-\tfrac12 B'(-j)a .
+\end{equation}
+Indeed $j'=H(j)$ is bounded away from zero, so the exceptional
+null sets for differentiation of $H$ and $B$ pull back to null
+sets under $j$ and $-j$.
+
+Fix $u\in S$. We claim that $L_{Z(t)}(u)$ is nonincreasing.
+It is Lipschitz since the terms in the maximum are uniformly
+Lipschitz in $t$. Work at an interior point where it is
+differentiable and \eqref{zd} holds with both derivatives on
+the right defined. At the constant lower bound its derivative
+is zero. Otherwise take a maximizing direction $v'$ and put
+$k=Z(t)\cdot v'-r$, so $-b<k\le b$. For every $v''\in S$,
+\[
+   f_{Z(t)}(v'')-f_{Z(t)}(v')
+   \le D(v'',u)-D(v',u)\le D(v'',v').
+\]
+Hence $|\nabla_S f_{Z(t)}(v')|\le1$, or equivalently
+\[
+                      B(-j)=|Z(t)|^2\le B(k).
+\]
+If $k<-j$, the function $B$ is constant on $[k,-j]$, so
+$B'(-j)=0$ and $Z'=0$. Otherwise $Z(t)\cdot v'\ge r-j$.
+Since $r-j\ge0$, the term $(j-r)n(t)$ contributes at most
+$r-j$ to this inner product. Thus $a(t)\cdot v'\ge0$ and
+\eqref{zd} gives $Z'\cdot v'\le0$ in either case.
+
+The maximum and the term with $v'$ held fixed have the same
+derivative here, as their difference has a zero minimum.
+The derivative is therefore $T'(k)Z'\cdot v'\le0$. Integration
+proves the claim, and comparison of the endpoints proves the lemma.
+\end{proof}
+
+\section{From boundary diameters to constant width}
+
+\begin{lemma}\label{width}
+Let $K\subset\R^d$ be nonempty, compact and convex, of diameter
+at most one. If every boundary point is at distance one from
+some point of $K$, then $K$ has constant width one.
+\end{lemma}
+
+\begin{proof}
+There are two distinct points of $K$. Their midpoint has distance
+strictly less than one from every point of $K$ by strict convexity
+of the Euclidean ball. It is therefore interior. Moreover
+\begin{equation}\label{intersection}
+                        K=\bigcap_{z\in K}\ball(z,1).
+\end{equation}
+Otherwise the segment from an interior point to an exterior point
+in the intersection would leave $K$ at a point strictly inside
+every one of these balls.
+
+Let $x$ maximize $n\cdot x$ over $K$, where $n\in S$. Put
+\[
+                   E=\{x-z:z\in K,\ |x-z|=1\}.
+\]
+For an interior point $o$, each $e\in E$ satisfies
+$e\cdot(x-o)>0$ by $|o-z|<1$ for the corresponding $z$.
+By compactness the convex hull of $E$ stays away from zero,
+so its nonnegative multiples form a closed convex cone.
+
+The cone contains $n$. Indeed, separation otherwise gives a
+vector $u$ with $u\cdot n>0$ and $u\cdot e\le0$ for all $e\in E$.
+Adding a small positive multiple of $o-x$ makes the latter
+inequalities uniformly strict while preserving the former.
+By compactness $u\cdot(x-z)$ is then uniformly negative for
+$|x-z|$ sufficiently close to one. The remaining $z$ have
+a uniform distance margin. Expanding $|x+\epsilon u-z|^2$
+shows that $x+\epsilon u$ belongs to \eqref{intersection} for
+all sufficiently small $\epsilon>0$, contradicting maximality.
+
+Write $n=\sum_i c_i(x-z_i)$ with $x-z_i\in E$ and $c_i\ge0$.
+Then $\sum_i c_i\ge1$. For $w\in K$, expanding $|w-z_i|^2\le1$
+gives
+\[
+        (x-w)\cdot(x-z_i)\ge |x-w|^2/2.
+\]
+Taking the weighted sum yields $(x-w)\cdot n\ge|x-w|^2/2$,
+or $|x-n-w|\le1$. Thus $x-n\in K$ by \eqref{intersection},
+and the width in direction $n$ is one.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Assume \eqref{dual} for $X$. Take a maximal subset $K$ of the
+given ball containing $X$ whose points are pairwise compatible,
+including each point with itself. Such a set exists by Zorn's
+lemma since a union along a chain has the same property.
+Closure preserves compatibility by continuity, as does taking
+the convex hull, since for each fixed direction $f_z$ evaluated
+at a convex combination is at most the largest of the corresponding
+values. Thus $K$ is compact and convex. As before, $w=-v$ gives
+$\diam K\le1$.
+
+Fix $x\in\partial K$. If $|x|=R$, put $v=x/R$. Then
+$|x-v|=1-R=r-b$, so $f_{x-v}\le-T(b)$. The point $x-v$ is
+compatible with all of $K$ and with itself, hence belongs to $K$.
+If $|x|<R$, some $y\in K$ and $v,w\in S$ give equality in
+\eqref{dual}. Otherwise compactness gives uniform slack over
+$K\times S\times S$, and all points sufficiently near $x$ could
+be added individually, including the comparison with themselves.
+This would make $x$ interior. At equality with $v=-w$ we have
+$(x-y)\cdot v=1$, hence $y=x-v$. In the remaining case
+Lemma~\ref{add} and \eqref{envelope} permit adding $x-v$,
+including its comparison with itself by replacing both copies
+of $y$. Again $x-v\in K$.
+
+By Lemma~\ref{width} the set has constant width one. For
+$u,v\in S$ apply \eqref{dual} to $p_+(v),p_+(-u)$ in directions
+$v,-u$. This gives $T(J(v))-T(J(u))\le D(v,u)$, hence
+\eqref{constraint} by \eqref{gradient}. The equality statement
+was proved in Section~3.
+\end{proof}
+
+\section{A ball containing the diameter midpoints}
+
+\begin{corollary}\label{centres}
+Let $r\le R\le1$, $h\ge0$ and
+$\varnothing\ne X\subseteq\ball(0,R)$. There is a completion
+in the given ball with $|m(v)|\le h$ for all $v\in S$ if and only
+if each pair $x,y\in X$ admits a centre $a$, depending on the pair,
+such that
+\begin{equation}\label{centre}
+               |a|\le h,\qquad |x-a|,|y-a|\le r.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For necessity, \eqref{gradient} gives $|\nabla U|\le h$ off zero.
+Integrating on line segments, splitting at zero if needed, shows
+that $U$ is $h$-Lipschitz. Thus for $x,y\in K$ and $z,w\in\R^d$,
+\[
+ x\cdot z+y\cdot w
+ \le r(|z|+|w|)+U(z)-U(-w)
+ \le r(|z|+|w|)+h|z+w|.
+\]
+The last expression is the support function at $(z,w)$ of the
+compact convex set
+\[
+            \{(a+p,a+q): |a|\le h,\ |p|,|q|\le r\}.
+\]
+By separation this set contains $(x,y)$, giving \eqref{centre}.
+
+For sufficiency we may reduce $R$ to $\min\{R,h+r\}$, since
+the pair test gives $|x|\le h+r$ for every $x\in X$. Thus
+$h\ge b=R-r$ for this choice. If $R=r$, take $\ball(0,r)$.
+Suppose $R>r$ and first $h>b$. Use
+\[
+             H(j)=\sqrt{h^2-j^2},\qquad T(j)=\arcsin(j/h)
+             \quad (|j|\le b).
+\]
+Here $C$ is constant, and \eqref{constraint} is precisely the
+required midpoint bound. For a centre as in \eqref{centre}, put
+$W(v)=\arcsin(a\cdot v/h)$. This function is odd and
+$1$-Lipschitz on $S$. Indeed, embed $S$ as the equator in the
+unit sphere of $\R^{d+1}$ and take latitude relative to the pole
+$(a/h,\sqrt{1-|a|^2/h^2})$. Latitude is $\pi/2$ minus spherical
+distance to the pole, and equatorial distances are unchanged.
+In checking \eqref{dual} we may assume both inputs are in
+$[-b,b]$. Then $x\cdot v-r\le a\cdot v$ gives $f_x(v)\le W(v)$,
+and similarly $f_y(w)\le W(w)$. This proves \eqref{dual}, so
+Theorem~\ref{main} applies.
+
+Finally let $h=b$ and take completions $K_i$ for $h+1/i$.
+Their support functions on $S$ are bounded and uniformly
+$R$-Lipschitz, so a subsequence converges uniformly to a function
+$P_0$. The set
+\[
+             K=\{p:p\cdot v\le P_0(v)\ \text{for all }v\in S\}
+\]
+contains $X$ and lies in the given ball. For each fixed $v$ any
+cluster point of maximizing points in $K_i$ along the subsequence
+belongs to $K$ and attains $P_0(v)$. Thus $K$ has support function
+$P_0$ and width one. Uniqueness of the support points now gives
+convergence of both endpoints in each direction, preserving the
+midpoint bound in the limit.
+\end{proof}
+
+For compact $X$ with $\diam X\le1$ and
+$R=\max_{x\in X}|x|\in[r,1]$, the least possible bound is
+\begin{equation}\label{optimalh}
+ h_*=\max_{x,y\in X}\ \min\{|a|:|x-a|,|y-a|\le r\},
+ \qquad R-r\le h_*\le\sqrt{R^2-r^2}.
+\end{equation}
+Indeed the inner minimum exists since the lens of centres is
+compact and contains $(x+y)/2$. Its value is continuous on the
+domain $|x-y|\le1$. Taking subsequential limits of minimizing centres gives
+lower semicontinuity. If $|x-y|<1$,
+moving the minimizing centre slightly towards $(x+y)/2$ gives
+strict slack in both distances. If $|x-y|=1$, use the midpoints
+of nearby pairs, which converge to the only feasible centre.
+These two arguments give upper semicontinuity, so the maximum
+exists. A point of norm $R$ gives the lower bound, and
+Corollary~\ref{centres} gives attainment and optimality.
+The upper bound follows by averaging the squared norms of
+opposite endpoints in this completion.
+
+\begin{proposition}\label{commonarc}
+In a completion with $|m|\le h$, suppose $x,y\in K$ satisfy
+$0<|x-y|<1$ and
+\[
+ x=a+rn,\qquad y=a+rq,\qquad |a|=h,\qquad
+ a=\alpha n+\beta q,\qquad n,q\in S,\quad\alpha,\beta>0.
+\]
+Then $m(v)=a$ throughout the shorter arc from $-n$ to $q$.
+The arc has an interior direction perpendicular to $a$ exactly
+when both $|x|^2$ and $|y|^2$ exceed $h^2+r^2$. At that direction
+the tangent is parallel to $a$.
+\end{proposition}
+
+\begin{proof}
+By the support inequalities and the Lipschitz bound on $U$,
+\[
+ h^2=a\cdot(\alpha n+\beta q)
+ \le U(\alpha n)-U(-\beta q)
+ \le h|\alpha n+\beta q|=h^2 .
+\]
+The segment from $-\beta q$ to $\alpha n$ avoids zero and has
+displacement $a\ne0$. Equality and $|\nabla U|\le h$ force
+$\nabla U=a$ along it by integration and continuity. Its radial
+projection covers the shorter arc from $-q$ to $n$. Use
+\eqref{gradient} and $m(-v)=m(v)$ to obtain the asserted arc.
+Writing $t$ for distance from $q$ towards $-n$ and $\ell$ for
+the arc length, we have
+\[
+             a\cdot v=\beta\cos t-\alpha\cos(\ell-t).
+\]
+This decreases strictly, so an interior zero requires and suffices
+that $a\cdot q$ and $a\cdot n$ are positive. These are the two
+norm conditions. The plane of the arc contains $a$, giving the
+tangent assertion.
+\end{proof}
+
+In particular, suppose a pair attaining \eqref{optimalh} has
+$0<|x-y|<1$ and both norms strictly below $h_*+r$. Its minimizing
+centre $a$ satisfies the hypotheses of Proposition~\ref{commonarc}
+with $h=h_*$ provided $h_*>0$. To see this, $a$ belongs to the
+cone generated by those of $x-a,y-a$ of length $r$. Otherwise
+separation gives a direction with negative inner product with
+$a$ and nonnegative inner products with the generators. Adding
+a small positive multiple of $(x+y)/2-a$ makes the latter
+strictly positive since the midpoint lies strictly inside both
+balls. A small move then decreases $|a|$ while staying feasible.
+A representation with a single generator would give one point
+of norm $h_*+r$, so both coefficients are positive.
+
+\section{The common exterior of two unit balls}
+
+For a unit segment with endpoints $p,q$ put
+\[
+ F(p,q)=\min\{|z|^2:|z-p|\ge1,\ |z-q|\ge1\},\qquad
+                  \sigma=\sqrt3/2 .
+\]
+This measures how close to the origin a point can lie while
+remaining at least one unit from both endpoints. Assume throughout
+this section that $r<R\le\sqrt{2/5}$.
+
+\begin{lemma}\label{exterior}
+If $p,q\in\ball(0,R)$ and $|p-q|=1$, write
+\[
+     n=p-q,\qquad m=(p+q)/2,\qquad j=m\cdot n,\qquad u=|m-jn|.
+\]
+Then
+\begin{equation}\label{formula}
+                  F(p,q)=j^2+(\sigma-u)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A minimizer exists by closedness and coercivity. It is nonzero
+and at least one distance is one. Suppose only $|z-p|=1$.
+Then $z$ locally minimizes squared norm on that sphere. Since
+$|p|\ge1-R>0$ and $d\ge2$, the only local minimum is
+$p-p/|p|$. But $|j|\le b$, so
+\[
+       \frac{p\cdot n}{|p|}
+            \ge\frac{r-|j|}{|p|}\ge\frac{1-R}{R}>\tfrac12.
+\]
+Hence $|z-q|^2=|n-p/|p||^2<1$, a contradiction. Interchanging
+$p,q$ rules out the other single equality. The common sphere
+is $\{m+\sigma e:e\perp n,\ |e|=1\}$, giving \eqref{formula}.
+Also $u^2\le |m|^2\le R^2-r^2<\sigma^2$.
+\end{proof}
+
+Let $X$ now be compact, with $\diam X\le1$ and
+$\max_{x\in X}|x|=R$. For
+\[
+       \lambda_0=(\sigma-\sqrt{R^2-r^2})^2
+                  \le\lambda<\sigma^2,
+       \qquad H_\lambda(j)=\sigma-\sqrt{\lambda-j^2},
+\]
+write $T_\lambda$ for the corresponding integral with the usual
+extension. These profiles satisfy our assumptions. Indeed
+$b<0.133$ and $\lambda_0>0.22>4b^2$, so $H_\lambda$ is positive,
+smooth and even on $[-b,b]$, and
+\[
+ \big|j+H_\lambda(j)H_\lambda'(j)\big|
+             =\frac{\sigma |j|}{\sqrt{\lambda-j^2}}<r .
+\]
+This implies \eqref{profile} by differentiation. By
+Lemma~\ref{exterior}, since $u<\sigma$ and $\lambda>j^2$,
+condition \eqref{constraint} for this profile says exactly that
+$F\ge\lambda$ on every diameter of $K$.
+
+\begin{theorem}\label{opt}
+The largest uniform lower bound on $F$ over the diameters of a
+completion in the given ball equals the largest
+$\lambda\in[\lambda_0,\sigma^2)$ passing \eqref{dual} for $X$
+with $T_\lambda$. Denote this value by $\Lambda$. It is attained,
+and at least one of the following holds.
+\begin{enumerate}
+\item Some unit segment in $X$ has $F=\Lambda$.
+\item Some pair in $X$ attains equality in \eqref{dual} for
+$T_\Lambda$ with $D(v,-w)>0$. Every optimal completion contains
+the corresponding arc \eqref{arc} of diameters, all with $F=\Lambda$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{centres} a completion exists, for instance by
+using the midpoint of each pair with $h=R$. Every completion has
+$F\ge\lambda_0$ by \eqref{formula} and $u\le\sqrt{R^2-r^2}$.
+At a point $x$ of norm $R$ the choice $x=y$, $v=w=x/R$ in
+\eqref{dual} requires $2T_\lambda(b)\le\pi$. But as
+$\lambda\uparrow\sigma^2$,
+\[
+ T_\lambda(b)=\int_0^b
+  \frac{\sigma+\sqrt{\lambda-t^2}}{\sigma^2-\lambda+t^2}\,dt
+             \longrightarrow+\infty.
+\]
+Thus feasible parameters stay away from $\sigma^2$, and the
+inequalities are closed there by continuity. Theorem~\ref{main}
+and \eqref{formula} give the asserted optimum and attainment.
+In the second case \eqref{arc} gives the conclusion directly.
+
+Suppose the second case does not occur. Choose
+$\lambda_i\downarrow\Lambda$ from above, with $\lambda_i<\sigma^2$,
+and violations $x_i,y_i,v_i,w_i$ of \eqref{dual} for
+$T_{\lambda_i}$. Pass to a subsequence converging to $x,y,v,w$.
+The limiting inequality is tight, so $w=-v$ and $x-y=v$.
+Each $\ell_i=D(v_i,-w_i)$ is positive by the distance bound,
+and $\ell_i\to0$. Put
+\[
+              f_i(u)=T_{\lambda_i}(x_i\cdot u-r).
+\]
+Since $(x_i-y_i)\cdot(-w_i)\le1$, oddness and monotonicity give
+\[
+ f_i(v_i)-f_i(-w_i)\ge
+ f_i(v_i)+T_{\lambda_i}(y_i\cdot w_i-r)>\ell_i .
+\]
+By the mean value theorem on a shortest arc from $-w_i$ to $v_i$,
+the spherical gradient of $f_i$ has norm greater than one
+somewhere on the arc. The functions and their first derivatives
+depend continuously on the parameters, including at the extension
+points. Thus $f(u)=T_\Lambda(x\cdot u-r)$ has
+$|\nabla_S f(v)|\ge1$. Conversely, fixing $y,w=-v$ in the
+limiting test gives $f(u)-f(v)\le D(u,v)$ by equality at $v$.
+Hence $|\nabla_S f(v)|=1$, or
+\[
+            |x-(x\cdot v)v|=H_\Lambda(x\cdot v-r).
+\]
+For the unit segment $xy$ this gives $F(x,y)=\Lambda$ by
+\eqref{formula}, proving the first case.
+\end{proof}
+
+\section{An optimum forced by a shorter segment}
+
+We give a full-dimensional example in which only the second
+case of Theorem~\ref{opt} occurs. Take orthogonal unit vectors
+$d_0,e$ and put
+\[
+ R=0.6,\qquad b=0.1,\qquad \lambda=(\sigma-0.28)^2.
+\]
+Here $\sqrt{R^2-r^2}=\sqrt{0.11}>0.28$, so
+$\lambda_0<\lambda<\sigma^2$. Write $H=H_\lambda$, $T=T_\lambda$.
+We have $0.28\le H\le0.30$ on $[-b,b]$, the upper bound following
+from $(\sigma-0.28)^2-0.01>(\sigma-0.30)^2$. Define
+\[
+ \begin{aligned}
+ B_0&=T(b)<0.36,\qquad j_0=0.01,\qquad t_0=T(j_0)<0.036,\\
+ c&=(r+j_0)\cos t_0-H(j_0)\sin t_0,\\
+ a&=(r+j_0)\sin t_0+H(j_0)\cos t_0.
+ \end{aligned}
+\]
+Both $c$ and $a$ are positive. Let $X$ consist of $\ball(0,0.01)$
+and the four points
+\[
+        x=c d_0+a e,\qquad y=-c d_0+a e,\qquad
+        z_+=0.6e,\qquad z_-=-0.4e .
+\]
+Then $|x|^2=|y|^2=0.51^2+H(j_0)^2<0.36$.
+
+For $v\in S$ let $\theta=\arcsin(v\cdot e)$ and let $W(v)$
+be $\theta$ truncated to $[-B_0,B_0]$. This is an odd
+$1$-Lipschitz function. We claim that
+\begin{equation}\label{exampleineq}
+              T(z\cdot v-r)\le W(v)\qquad(z\in X).
+\end{equation}
+For $\theta\ge B_0$ use $|z|\le R$. The small ball and $z_-$
+give a left side at most $-B_0$, as does $z_+$ for
+$\theta\le B_0$ since $0.6\sin B_0<0.4$.
+
+For $x,y$ the projection is at most $c\cos\theta+a\sin\theta$.
+On $[-B_0,B_0]$ put $j=T^{-1}(\theta)$ and
+\[
+               G(\theta)=r+j-c\cos\theta-a\sin\theta .
+\]
+By construction $G(t_0)=G'(t_0)=0$. Since $dj/d\theta=H(j)$,
+\[
+ G''+G=r+j+H(j)H'(j)>0,\qquad
+ G(\theta)=\int_{t_0}^{\theta}\sin(\theta-u)(G''+G)(u)\,du .
+\]
+The interval has length less than $\pi$, so the integral is
+positive except at $t_0$, also for $\theta<t_0$ by reversal of
+the limits. This proves \eqref{exampleineq} on the interval.
+Below $-B_0$ use that $c\cos\theta+a\sin\theta$ increases on
+$[-\pi/2,-B_0]$. Thus \eqref{exampleineq} holds everywhere and
+implies \eqref{dual} by oddness and the Lipschitz bound on $W$.
+
+The only unit segment in $X$ is $z_+z_-$. Indeed $G(0)>0$
+gives $2c<1$, and $|x-z_+|^2=|y-z_+|^2<0.72$ since $a>0$.
+The other distances are strictly less than one by the norm
+bounds. This unit segment has $F=\sigma^2+0.1^2$. On the other
+hand, taking
+\[
+ v=d_0\cos t_0+e\sin t_0,\qquad
+ w=-d_0\cos t_0+e\sin t_0
+\]
+gives $D(v,-w)=2t_0$ and $x\cdot v-r=y\cdot w-r=j_0$.
+Thus \eqref{dual} is tight. Increasing $\lambda$ strictly
+increases $T_\lambda(j_0)$, violating the test. Consequently
+$\Lambda=\lambda$, and the shorter segment $xy$ forces an arc
+of optimal diameters in every optimal completion.
+
+\section*{Disclosure}
+Siyuan Li organized the project and set the research goals and
+acceptance criteria. OpenAI Codex with GPT models conducted the
+research, developed the proofs, wrote the manuscript and carried
+out the internal reviews. There has been no independent human
+verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gutev}
+V.~Gutev, \emph{Lipschitz extensions and approximations},
+\href{https://doi.org/10.1016/j.jmaa.2020.124242}{J. Math. Anal. Appl.
+\textbf{491} (2020), 124242}.
+\href{https://arxiv.org/abs/2002.07205v1}{arXiv:2002.07205v1}.
+
+\bibitem{Hynd}
+R.~Hynd, \emph{A doubly monotone flow for constant width bodies
+in $\R^3$} (2021),
+\href{https://arxiv.org/abs/2109.06962v1}{arXiv:2109.06962v1}.
+
+\bibitem{MS}
+J.~P.~Moreno and R.~Schneider,
+\emph{Lipschitz selections of the diametric completion mapping
+in Minkowski spaces},
+\href{https://doi.org/10.1016/j.aim.2012.10.005}{Adv. Math.
+\textbf{233} (2013), 248--267}.
+\href{https://home.mathematik.uni-freiburg.de/rschnei/Canonical17.pdf}{Author's version}.
+\end{thebibliography}
+
+\end{document}
